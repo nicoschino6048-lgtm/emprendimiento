@@ -1,0 +1,440 @@
+/* --- RESET Y VARIABLES GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-dark: #0a0a0c;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-light: #f5f5f7;
+    --text-muted: #a1a1a6;
+    --accent: #d4af37;
+    --accent-hover: #f3e5ab;
+    --whatsapp-color: #25d366;
+    --font-title: 'Cinzel', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* Fondos compartidos (puedes cambiarlos por URLs de tus cuadros reales) */
+    --art-1: linear-gradient(135deg, #2c1a4d, #0f0c1b);
+    --art-2: linear-gradient(135deg, #1a3c4d, #0c161b);
+    --art-3: linear-gradient(135deg, #4d1a2c, #1b0c11);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- HEADER / NAVEGACIÓN --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(10, 10, 12, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.nav .nav-contact {
+    background: transparent;
+    border: 1px solid var(--accent);
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav .nav-contact:hover {
+    background: var(--accent);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    background: radial-gradient(circle at center, #161224 0%, var(--bg-dark) 70%);
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1945&auto=format&fit=crop') no-repeat center center/cover;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.hero-content h1 {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    animation: fadeInDown 1.2s ease;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-weight: 300;
+    animation: fadeInUp 1.2s ease;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--text-light);
+    color: var(--bg-dark);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+.btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+/* --- CLASES DE FONDOS REUTILIZABLES --- */
+.bg-art-1 { background: var(--art-1); }
+.bg-art-2 { background: var(--art-2); }
+.bg-art-3 { background: var(--art-3); }
+
+
+/* --- GALERÍA CON EFECTO INTERACTIVO FLIP 3D --- */
+.gallery-section {
+    padding: 100px 8%;
+    background: var(--bg-dark);
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background: var(--accent);
+    margin: 15px auto 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* El contenedor principal crea la perspectiva 3D */
+.gallery-item {
+    background-color: transparent;
+    height: 540px; /* Altura fija para garantizar la estabilidad del giro */
+    perspective: 1500px; 
+}
+
+/* El contenedor interno maneja la rotación real */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d; /* Permite elementos secundarios 3D */
+}
+
+/* ACTIVACIÓN: Al hacer :hover gira, al quitar el cursor vuelve solo */
+.gallery-item:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Configuración común para ambas caras */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Oculta la cara trasera cuando no mira al usuario */
+    backface-visibility: hidden;
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* CARA FRONTAL */
+.card-front {
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-icon {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.item-info {
+    padding: 20px 25px;
+    background: #0a0a0c;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.item-info h3 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.item-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.card-front-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.btn-detail {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 5px 12px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+
+/* CARA TRASERA (EL DETALLE OCULTO) */
+.card-back {
+    transform: rotateY(180deg); /* Inicialmente al revés */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+/* Capa de oscurecimiento absoluto sobre el mismo fondo */
+.card-back::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 5, 8, 0.88); /* Mismo fondo pero sumamente oscurecido */
+    z-index: 1;
+}
+
+.back-content {
+    position: relative;
+    z-index: 2; /* Por encima de la capa oscura */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-back h3 {
+    font-family: var(--font-title);
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.card-back .description {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.card-back .specs {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+
+/* --- SECCIÓN FILOSOFÍA --- */
+.philosophy-section {
+    padding: 100px 8%;
+    background: radial-gradient(circle at bottom, #110f1c 0%, var(--bg-dark) 100%);
+    display: flex;
+    justify-content: center;
+}
+
+.philosophy-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    padding: 60px 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 800px;
+    backdrop-filter: blur(10px);
+}
+
+.philosophy-card h2 {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.philosophy-card p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background: #050506;
+    padding: 60px 20px 40px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-glass);
+}
+
+.motivational-phrase {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.footer-credits p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* --- BOTÓN FLOTANTE WHATSAPP --- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: var(--whatsapp-color);
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+    background-color: #20ba5a;
+}
+
+/* --- ANIMACIONES SIMPLES --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ADAPTABILIDAD MÓVIL --- */
+@media (max-width: 768px) {
+    .header { padding: 15px 5%; }
+    .nav a { margin-left: 15px; font-size: 0.8rem; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-content p { font-size: 1rem; }
+    .section-title { font-size: 2rem; }
+    .gallery-item { height: 500px; } /* Ajuste sutil para pantallas chicas */
+    .card-back { padding: 20px; }
+    .motivational-phrase { font-size: 1.1rem; }
+    .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+}
